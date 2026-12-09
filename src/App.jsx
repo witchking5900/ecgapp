@@ -80,7 +80,8 @@ const DEFAULT_CONDUCTION_COLORS = {
   aberrant_bbb: '#2563eb',       // Bundle Branch Block / Aberrancy
   ventricular_ectopic: '#9333ea',// PVC / Ventricular myocardial origin
   discordant_repol: '#ea580c',   // Discordant T-wave (BBB / PVC / WPW)
-  vfib_chaos: '#dc2626'          // R-on-T / VFib storm
+  vfib_chaos: '#dc2626',         // R-on-T / VFib storm
+  afib_chaos: '#f59e0b'          // Atrial Fibrillation f-waves
 };
 
 // --- OG RESTING COLORS FOR ANATOMICAL HEART ZONES ---
@@ -206,6 +207,7 @@ const TRANSLATIONS = {
     resetColors: "Reset Colors",
     clearReset: "Asystole / Reset",
     defibrillate: "Defibrillate / Adenosine",
+    induceAfib: "Induce AFib",
     epDashboard: "Conduction Dashboard",
     saExcitability: "SA Node Excitability",
     avAntegrade: "AV Node Antegrade",
@@ -241,6 +243,7 @@ const TRANSLATIONS = {
     tissueLegendArp: "Refractory (Gray)",
     tissueLegendRrp: "Repolarizing (Fade)",
     reentryActive: "REENTRY / ARRHYTHMIA ACTIVE",
+    afibActive: "ATRIAL FIBRILLATION ACTIVE",
     // Color labels
     col_sinus_normal: "Normal Sinus Trace",
     col_sinus_heart: "Normal Heart Flash",
@@ -250,6 +253,7 @@ const TRANSLATIONS = {
     col_aberrant_bbb: "Aberrant / BBB",
     col_ventricular_ectopic: "Ventricular Ectopic (PVC)",
     col_discordant_repol: "Discordant T-Wave",
+    col_afib_chaos: "Atrial Fibrillation (f-waves)",
     // Zone names
     z_sa: "SA Node",
     z_ra_high: "High Right Atrium",
@@ -349,6 +353,7 @@ const TRANSLATIONS = {
     resetColors: "განულება",
     clearReset: "ასისტოლია / განულება",
     defibrillate: "დეფიბრილაცია / ადენოზინი",
+    induceAfib: "AFib-ის გამოწვევა",
     epDashboard: "გამტარებლობის პანელი",
     saExcitability: "SA კვანძის აგზნებადობა",
     avAntegrade: "AV კვანძი (ანტეგრადული)",
@@ -384,6 +389,7 @@ const TRANSLATIONS = {
     tissueLegendArp: "რეფრაქტერული (ნაცრისფერი)",
     tissueLegendRrp: "აღდგენა (გადასვლა)",
     reentryActive: "აქტიური RE-ENTRY / არითმია",
+    afibActive: "აქტიური წინაგულთა ფიბრილაცია (AFib)",
     // Color labels
     col_sinus_normal: "ნორმალური სინუსური",
     col_sinus_heart: "ნორმალური გულის ფერი",
@@ -393,6 +399,7 @@ const TRANSLATIONS = {
     col_aberrant_bbb: "აბერანტული / ბლოკადა",
     col_ventricular_ectopic: "პარკუჭოვანი (PVC)",
     col_discordant_repol: "დისკორდანტული T-კბილი",
+    col_afib_chaos: "წინაგულთა ფიბრილაცია (f-ტალღები)",
     // Zone names
     z_sa: "სინუსის (SA) კვანძი",
     z_ra_high: "მარჯვენა წინაგული (ზედა)",
@@ -457,6 +464,7 @@ const RHYTHMS = {
   AV2_1: { id: 'AV2_1', name_en: "2nd Degree AV Block (Type I)", name_ka: "AV ბლოკადა II (ტიპი 1)", bpm: 70, desc_en: "Wenckebach.", desc_ka: "ვენკებახი.", mgmt_en: "Benign.", mgmt_ka: "კეთილთვისებიანი.", type: 'wenckebach', hasP: true, qrsWidth: 1, beatShape: null, interval: 35, randomness: 1, noise: 0 },
   AV2_2: { id: 'AV2_2', name_en: "2nd Degree AV Block (Type II)", name_ka: "AV ბლოკადა II (ტიპი 2)", bpm: 60, desc_en: "Mobitz II.", desc_ka: "მობიტც II.", mgmt_en: "Pacemaker.", mgmt_ka: "პეისმეიკერი.", type: 'mobitz2', hasP: true, qrsWidth: 1, beatShape: null, interval: 35, randomness: 0.5, noise: 0 },
   AV3: { id: 'AV3', name_en: "3rd Degree AV Block", name_ka: "AV ბლოკადა III", bpm: 40, desc_en: "AV Dissociation.", desc_ka: "AV დისოციაცია.", mgmt_en: "Pacemaker.", mgmt_ka: "პეისმეიკერი.", type: 'complete_block', qrsWidth: 2.5, beatShape: null, interval: 0, randomness: 0, noise: 0 },
+  FREDERICK: { id: 'FREDERICK', name_en: "Frederick's Syndrome", name_ka: "ფრედერიკის სინდრომი", bpm: 42, desc_en: "Atrial Fibrillation (or Flutter) combined with Complete (3rd-degree) AV Block. Fibrillatory f-waves replace P-waves while a regular slow escape pacemaker drives the ventricles.", desc_ka: "წინაგულთა ფიბრილაციისა (ან თრთოლვის) და სრული (III ხარისხის) AV ბლოკადის კომბინაცია. P კბილები ჩანაცვლებულია ფიბრილაციური f-ტალღებით, პარკუჭები კი იკუმშება ნელი, რეგულარული რიტმით.", mgmt_en: "Permanent pacemaker + Anticoagulation.", mgmt_ka: "მუდმივი პეისმეიკერი + ანტიკოაგულაცია.", type: 'frederick', regular: true, hasP: false, qrsWidth: 2.5, beatShape: null, interval: 0, randomness: 0, noise: 1.5 },
   SSS: { id: 'SSS', name_en: "Sick Sinus Syndrome", name_ka: "სინუსის სისუსტის სინდრომი", bpm: 60, desc_en: "Tachy-Brady.", desc_ka: "ტაქი-ბრადი.", mgmt_en: "Pacemaker.", mgmt_ka: "პეისმეიკერი.", type: 'sss', hasP: true, qrsWidth: 1, beatShape: NORMAL_COMPLEX, interval: 40, randomness: 2, noise: 0 },
   LAH: { id: 'LAH', name_en: "Left Atrial Hypertrophy", name_ka: "მარცხენა წინაგულის ჰიპერტროფია", bpm: 70, desc_en: "P-Mitrale.", desc_ka: "P-მიტრალე.", mgmt_en: "Treat cause.", mgmt_ka: "მიზეზის მკურნალობა.", regular: true, hasP: true, pMorph: 'bifid', qrsWidth: 1, delay: 'left_atrium', beatShape: LAH_COMPLEX, interval: 40, randomness: 2, noise: 0 },
   RAH: { id: 'RAH', name_en: "Right Atrial Hypertrophy", name_ka: "მარჯვენა წინაგულის ჰიპერტროფია", bpm: 70, desc_en: "P-Pulmonale.", desc_ka: "P-პულმონალე.", mgmt_en: "Treat cause.", mgmt_ka: "მიზეზის მკურნალობა.", regular: true, hasP: true, pMorph: 'peaked', qrsWidth: 1, force: 'right_atrium', beatShape: RAH_COMPLEX, interval: 40, randomness: 2, noise: 0 }
@@ -545,6 +553,20 @@ const ECGGraphStatic = ({ rhythmId, isRunning = true, lead = 'II', width = null,
       }
       const QRS_INTERVAL = 140;
       const OFFSET = 30;
+      for (let i = OFFSET; i < TOTAL_STEPS; i += QRS_INTERVAL) {
+        QRS_WIDE_ESCAPE.forEach((val, idx) => { if (i + idx < TOTAL_STEPS) yBuffer[i + idx] += val; });
+      }
+      for (let i = 0; i < TOTAL_STEPS; i++) { points.push({ x: i * X_STEP, y: -yBuffer[i] }); }
+      return points;
+    }
+
+    if (rhythmId === 'FREDERICK') {
+      const yBuffer = new Array(TOTAL_STEPS).fill(0);
+      for (let i = 0; i < TOTAL_STEPS; i++) {
+        yBuffer[i] = Math.sin(i * 0.35) * 1.4 + Math.sin(i * 0.72 + 1.1) * 1.1 + (Math.random() * 1.6 - 0.8);
+      }
+      const QRS_INTERVAL = 135;
+      const OFFSET = 25;
       for (let i = OFFSET; i < TOTAL_STEPS; i += QRS_INTERVAL) {
         QRS_WIDE_ESCAPE.forEach((val, idx) => { if (i + idx < TOTAL_STEPS) yBuffer[i + idx] += val; });
       }
@@ -769,12 +791,13 @@ const HeartAnimation = ({ phase, rhythmKey, meta, is12Lead }) => {
   const isQRS = phase === 'qrs';
   const isST = phase === 'st_segment';
 
+  const isAtrialFib = rhythm.name_en.includes("Fibrillation") || rhythm.type === 'frederick';
   let saActive = isP;
   if (rhythm.type === 'sss' && meta?.pause) saActive = false;
-  if (rhythm.name_en.includes("Fibrillation")) saActive = Math.random() > 0.5;
+  if (isAtrialFib) saActive = Math.random() > 0.5;
 
-  let raActive = isP;
-  let laActive = isP;
+  let raActive = isAtrialFib ? Math.random() > 0.45 : isP;
+  let laActive = isAtrialFib ? Math.random() > 0.45 : isP;
 
   const raColor = (rhythm.force === 'right_atrium' && raActive) ? "#b91c1c" : (raActive ? cActive : cBase);
   const laDelay = (rhythm.delay === 'left_atrium' || rhythm.delay === 'left');
@@ -792,7 +815,7 @@ const HeartAnimation = ({ phase, rhythmKey, meta, is12Lead }) => {
   let showX = false;
   let showPermX = false;
 
-  if (rhythm.type === 'complete_block') {
+  if (rhythm.type === 'complete_block' || rhythm.type === 'frederick') {
     showPermX = true;
     avColor = "#94a3b8";
   } else if (rhythm.type === 'wenckebach') {
@@ -812,7 +835,7 @@ const HeartAnimation = ({ phase, rhythmKey, meta, is12Lead }) => {
   if (rhythm.name_en.includes("Fibrillation")) vColor = Math.random() > 0.5 ? cActive : cBase;
 
   let bundleColor = (isQRS) ? cElecActive : cElec;
-  if (rhythm.type === 'complete_block') bundleColor = (isQRS) ? cEctopic : cElec;
+  if (rhythm.type === 'complete_block' || rhythm.type === 'frederick') bundleColor = (isQRS) ? cEctopic : cElec;
   const kentActive = rhythm.kent && (isPR || isQRS);
 
   return (
@@ -874,7 +897,7 @@ const HeartAnimation = ({ phase, rhythmKey, meta, is12Lead }) => {
         )}
       </svg>
       {rhythm.kent && <div className="absolute top-16 right-2 text-[10px] font-bold text-emerald-600 bg-white/90 px-1.5 py-0.5 rounded shadow-sm">Kent Bundle</div>}
-      {rhythm.type === 'complete_block' && <div className="absolute top-20 left-[35%] text-[10px] font-bold text-red-600 bg-white/90 px-1.5 py-0.5 rounded shadow-sm">AV DISSOCIATION</div>}
+      {(rhythm.type === 'complete_block' || rhythm.type === 'frederick') && <div className="absolute top-20 left-[35%] text-[10px] font-bold text-red-600 bg-white/90 px-1.5 py-0.5 rounded shadow-sm">AV DISSOCIATION</div>}
     </div>
   );
 };
@@ -1025,7 +1048,7 @@ const SimulatorView = ({ rhythmId, t, lang, is12Lead }) => {
     if (!state.droppedBeat) {
       const width = 0.014 * rhythm.qrsWidth;
       if (progress > qrsCenter - 0.12 && progress < qrsCenter + 0.14) {
-        if (isPVCBeat || rhythmKey === 'VT' || rhythmKey === 'AV3') {
+        if (isPVCBeat || rhythmKey === 'VT' || rhythmKey === 'AV3' || rhythmKey === 'FREDERICK') {
           let dirVec = [0.78, 0.32, -0.58]; // RV origin (LBBB-like)
           let amp = 82;
           if (rhythmKey === 'PVC_POLY' && state.isPrematureBeat) {
@@ -1076,7 +1099,8 @@ const SimulatorView = ({ rhythmId, t, lang, is12Lead }) => {
       }
     }
 
-    const noiseBase = rhythm.name_en.includes("Fibrillation") ? (Math.sin(time * 0.5) * 3.5) : 0;
+    const isAfibBaseline = rhythm.name_en.includes("Fibrillation") || rhythmKey === 'FREDERICK';
+    const noiseBase = isAfibBaseline ? (Math.sin(time * 0.55) * 2.4 + Math.sin(time * 1.15 + 0.8) * 1.4) : 0;
     vx += (Math.random() - 0.5) * 1.6 + noiseBase * 0.4;
     vy += (Math.random() - 0.5) * 1.6 + noiseBase;
     vz += (Math.random() - 0.5) * 1.2 + noiseBase * 0.3;
@@ -1326,6 +1350,7 @@ const InteractiveEPHeart = ({
   hoveredZone,
   setHoveredZone,
   onZoneClick,
+  arrhythmiaActive,
   t
 }) => {
   const isBlocked = (id) => Boolean(blockedZones[id]);
@@ -1632,6 +1657,14 @@ const InteractiveEPHeart = ({
         )}
       </svg>
 
+      {arrhythmiaActive === 'afib' && config.avAntegrade === 'complete' && (
+        <div className="mt-1.5 text-center">
+          <span className="text-[10px] font-extrabold text-amber-800 bg-amber-100 border border-amber-300 px-2 py-0.5 rounded-full">
+            FREDERICK&apos;S SYNDROME (AFib + 3rd° AVB)
+          </span>
+        </div>
+      )}
+
       {/* Hover Tooltip Bar */}
       <div className="mt-2 min-h-[28px] flex items-center justify-center">
         {hoveredZone ? (
@@ -1680,7 +1713,7 @@ const CreateYourBeatView = ({ t, lang, is12Lead }) => {
   const [blockedZones, setBlockedZones] = useState({});
   const [liveBpm, setLiveBpm] = useState(0);
   const [eventLog, setEventLog] = useState([]);
-  const [arrhythmiaActive, setArrhythmiaActive] = useState(false); // 'vfib' | 'avrt' | false
+  const [arrhythmiaActive, setArrhythmiaActive] = useState(false); // 'vfib' | 'avrt' | 'afib' | false
 
   // Mutable Simulation Refs (zero-latency 60 FPS loop)
   const simTimeRef = useRef(0);
@@ -1691,7 +1724,8 @@ const CreateYourBeatView = ({ t, lang, is12Lead }) => {
   const beatCounterRef = useRef(0);
   const avStateRef = useRef({ wenckStep: 0, mobitzStep: 0, lastConductedMs: -9999 });
   const ventBeatTimesRef = useRef([]);  // timestamps of ventricular depolarizations for BPM calc
-  const arrhythmiaRef = useRef(false);  // false | 'vfib' | 'avrt'
+  const arrhythmiaRef = useRef(false);  // false | 'vfib' | 'avrt' | 'afib'
+  const afibNextAtrialWaveMsRef = useRef(0);
 
   // ECG Rendering Buffers
   const scrollSamplesRef = useRef([]);  // [{ tMs, vec:[x,y,z], color }]
@@ -1777,6 +1811,23 @@ const CreateYourBeatView = ({ t, lang, is12Lead }) => {
     }
   }, []);
 
+  // --- INDUCE ATRIAL FIBRILLATION (AFib) ---
+  const triggerAfib = useCallback(() => {
+    if (arrhythmiaRef.current === 'vfib') {
+      pushLog(lang === 'ka' ? 'გული ფიბრილაციაშია — გამოიყენეთ დეფიბრილაცია!' : 'Heart in VFib — click Defibrillate first!', 'error');
+      return;
+    }
+    arrhythmiaRef.current = 'afib';
+    setArrhythmiaActive('afib');
+    afibNextAtrialWaveMsRef.current = simTimeRef.current + 60;
+    pushLog(
+      lang === 'ka'
+        ? 'წინაგულთა ფიბრილაცია (AFib) გამოწვეულია! დააკვირდით AV კვანძის გატარებას'
+        : 'Atrial Fibrillation (AFib) induced! Chaotic atrial impulses bombarding AV node',
+      'error'
+    );
+  }, [lang, pushLog]);
+
   // --- CORE PROPAGATION HANDLERS ---
   const fireAtrialWave = useCallback((originZone, nowMs, colorKey, beatId, conductDown = true) => {
     const cfg = configRef.current;
@@ -1788,6 +1839,11 @@ const CreateYourBeatView = ({ t, lang, is12Lead }) => {
     if (raStatus === 'arp' && laStatus === 'arp') {
       flashBlocked(originZone, nowMs);
       pushLog(lang === 'ka' ? 'წინაგულები რეფრაქტერულია — იმპულსი დაიბლოკა' : 'Atria refractory — impulse blocked', 'warn');
+      return;
+    }
+
+    if ((raStatus === 'rrp' || laStatus === 'rrp') && cfg.allowArrhythmia && arrhythmiaRef.current !== 'afib') {
+      triggerAfib();
       return;
     }
 
@@ -1837,7 +1893,7 @@ const CreateYourBeatView = ({ t, lang, is12Lead }) => {
       const kentTravel = (cfg.kentSide === 'left' && originZone === 'la') ? 25 : 42;
       scheduleEvent(nowMs + kentTravel, 'ARRIVE_KENT_ANTE', { originZone, beatId });
     }
-  }, [addGaussianWave, exciteZone, flashBlocked, getZoneRefractoryStatus, lang, pushLog, scheduleEvent]);
+  }, [addGaussianWave, exciteZone, flashBlocked, getZoneRefractoryStatus, lang, pushLog, scheduleEvent, triggerAfib]);
 
   const fireVentricularFromHis = useCallback((nowMs, beatId, sourceTag, isPreExcited = false) => {
     const cfg = configRef.current;
@@ -2276,6 +2332,7 @@ const CreateYourBeatView = ({ t, lang, is12Lead }) => {
     tissueRef.current = {};
     ventBeatTimesRef.current = [];
     arrhythmiaRef.current = false;
+    afibNextAtrialWaveMsRef.current = 0;
     setArrhythmiaActive(false);
     setLiveBpm(0);
     setZoneColors({});
@@ -2331,9 +2388,22 @@ const CreateYourBeatView = ({ t, lang, is12Lead }) => {
         }
       }
 
-      // Subtle physiological baseline micro-noise
-      vx += (Math.random() - 0.5) * 0.5;
-      vy += (Math.random() - 0.5) * 0.5;
+      // Atrial Fibrillation continuous f-waves
+      if (arrhythmiaRef.current === 'afib') {
+        const fWaveX = Math.sin(tMs * 0.042) * 2.2 + Math.sin(tMs * 0.089 + 0.7) * 1.4;
+        const fWaveY = Math.sin(tMs * 0.039 + 1.1) * 3.4 + Math.sin(tMs * 0.083) * 2.0 + (Math.random() - 0.5) * 1.8;
+        const fWaveZ = Math.cos(tMs * 0.045) * 2.4 + (Math.random() - 0.5) * 1.2;
+        vx += fWaveX;
+        vy += fWaveY;
+        vz += fWaveZ;
+        if (dominantScore < 6) {
+          dominantColorKey = 'afib_chaos';
+        }
+      } else {
+        // Subtle physiological baseline micro-noise
+        vx += (Math.random() - 0.5) * 0.5;
+        vy += (Math.random() - 0.5) * 0.5;
+      }
 
       return {
         vec: [vx, vy, vz],
@@ -2350,6 +2420,17 @@ const CreateYourBeatView = ({ t, lang, is12Lead }) => {
         const dtSim = realDt * timeScaleRef.current;
         simTimeRef.current += dtSim;
         const nowMs = simTimeRef.current;
+
+        // 0. If Atrial Fibrillation is active, bombard AV node & Kent with chaotic atrial impulses
+        if (arrhythmiaRef.current === 'afib' && nowMs >= afibNextAtrialWaveMsRef.current) {
+          afibNextAtrialWaveMsRef.current = nowMs + 135 + Math.random() * 110;
+          beatCounterRef.current += 0.13;
+          const bId = beatCounterRef.current;
+          scheduleEvent(nowMs + 25, 'ARRIVE_AV_ANTE', { originZone: 'la', beatId: bId, colorKey: 'afib_chaos' });
+          if (configRef.current.kentEnabled && (configRef.current.kentDir === 'bidirectional' || configRef.current.kentDir === 'antegrade')) {
+            scheduleEvent(nowMs + 20, 'ARRIVE_KENT_ANTE', { originZone: 'la', beatId: bId });
+          }
+        }
 
         // 1. Fire any due propagation events in simulation time
         if (eventQueueRef.current.length > 0) {
@@ -2568,11 +2649,16 @@ const CreateYourBeatView = ({ t, lang, is12Lead }) => {
         const nextZoneColors = {};
         const nextBlocked = {};
         const isVfib = arrhythmiaRef.current === 'vfib';
+        const isAfib = arrhythmiaRef.current === 'afib';
 
         Object.keys(ZONE_OG_COLORS).forEach(zId => {
           const og = ZONE_OG_COLORS[zId];
           if (isVfib && ['rv_base', 'rv_wall', 'septum', 'lv_wall', 'lv_apex'].includes(zId)) {
             nextZoneColors[zId] = Math.random() > 0.5 ? colorsRef.current.vfib_chaos : REFRACTORY_GRAY;
+            return;
+          }
+          if (isAfib && ['sa', 'ra_high', 'ra_mid', 'ra_low', 'la'].includes(zId)) {
+            nextZoneColors[zId] = Math.random() > 0.45 ? colorsRef.current.afib_chaos : REFRACTORY_GRAY;
             return;
           }
           const st = tissueRef.current[zId];
@@ -2604,7 +2690,7 @@ const CreateYourBeatView = ({ t, lang, is12Lead }) => {
 
     animId = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(animId);
-  }, [fireAtrialWave, processEvent]);
+  }, [fireAtrialWave, processEvent, scheduleEvent]);
 
   const updateConfig = (key, val) => {
     setEpConfig(prev => ({ ...prev, [key]: val }));
@@ -2693,6 +2779,19 @@ const CreateYourBeatView = ({ t, lang, is12Lead }) => {
             {isPlaying ? <Pause size={16} /> : <Play size={16} />}
           </button>
 
+          {/* Induce Atrial Fibrillation */}
+          <button
+            onClick={triggerAfib}
+            className={`px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 shadow-sm transition ${
+              arrhythmiaActive === 'afib'
+                ? 'bg-amber-600 text-white ring-2 ring-amber-300'
+                : 'bg-amber-500 hover:bg-amber-600 text-white'
+            }`}
+          >
+            <Zap size={14} />
+            {t.induceAfib}
+          </button>
+
           {/* Defibrillate / Clear to Asystole */}
           <button
             onClick={handleResetAsystole}
@@ -2713,7 +2812,7 @@ const CreateYourBeatView = ({ t, lang, is12Lead }) => {
         <div className="bg-slate-900 text-white px-4 py-3 border-b border-slate-700 flex flex-wrap items-center gap-3 text-xs shrink-0">
           {[
             'sinus_normal', 'sinus_heart', 'ectopic_atrial', 'retrograde_atrial',
-            'kent_preexcitation', 'aberrant_bbb', 'ventricular_ectopic', 'discordant_repol'
+            'kent_preexcitation', 'aberrant_bbb', 'ventricular_ectopic', 'discordant_repol', 'afib_chaos'
           ].map(key => (
             <label key={key} className="flex items-center gap-1.5 bg-slate-800 px-2.5 py-1 rounded-lg border border-slate-700 cursor-pointer">
               <input
@@ -2748,8 +2847,8 @@ const CreateYourBeatView = ({ t, lang, is12Lead }) => {
                     {displayMode === 'sweep' ? t.sweepMode : t.scrollMode}
                   </span>
                 </span>
-                <span className={`font-bold ${arrhythmiaActive ? 'text-red-400 animate-pulse' : liveBpm === 0 ? 'text-amber-400' : 'text-green-400'}`}>
-                  {arrhythmiaActive ? t.reentryActive : liveBpm === 0 ? `0 BPM (${t.asystole})` : `${liveBpm} BPM`}
+                <span className={`font-bold ${arrhythmiaActive === 'afib' ? 'text-amber-400 animate-pulse' : arrhythmiaActive ? 'text-red-400 animate-pulse' : liveBpm === 0 ? 'text-amber-400' : 'text-green-400'}`}>
+                  {arrhythmiaActive === 'afib' ? t.afibActive : arrhythmiaActive ? t.reentryActive : liveBpm === 0 ? `0 BPM (${t.asystole})` : `${liveBpm} BPM`}
                 </span>
                 <span>{paperSpeed}mm/s • {timeScale}×</span>
               </div>
@@ -2934,6 +3033,7 @@ const CreateYourBeatView = ({ t, lang, is12Lead }) => {
                 hoveredZone={hoveredZone}
                 setHoveredZone={setHoveredZone}
                 onZoneClick={handleHeartZoneClick}
+                arrhythmiaActive={arrhythmiaActive}
                 t={t}
               />
 
